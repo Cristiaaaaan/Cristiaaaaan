@@ -3,7 +3,7 @@ Run: python scripts/readme_cards.py <folder with the cloned repos>. Writes <repo
 import random, sys
 from pathlib import Path
 from xml.sax.saxutils import escape
-from build import DIM, FONT5x7, LEVELS, RED, W, cell, section_title, svg, text
+from build import DIM, FONT5x7, LEVELS, ACCENT, W, cell, section_title, svg, text
 
 REPOS = {
     "StarBoard": {
@@ -112,7 +112,7 @@ def banner(repo, name, tagline, meta, out):
             for c, on in enumerate(row):
                 x = i * 6 + c
                 d = 0.3 + x * 0.05 if on == "#" else None
-                parts.append(cell(28 + x * pitch, 32 + r * pitch, pitch - 3, RED if d else DIM, d))
+                parts.append(cell(28 + x * pitch, 32 + r * pitch, pitch - 3, ACCENT if d else DIM, d))
                 if d:
                     delays.append(d)
     # free space right of the name: a small contribution-style grid
@@ -125,7 +125,7 @@ def banner(repo, name, tagline, meta, out):
             parts.append(cell(gx + x * pitch, 32 + r * pitch, pitch - 3, LEVELS[level], None if level == 0 else 0.3 + rng.uniform(0, 2.5)))
     y = 32 + 7 * pitch + 40
     parts.append(text(28, y, escape(tagline), "b", 0.3 + cols * 0.05, ' font-size="18"'))
-    parts.append(cell(28, y + 18, 9, RED) + text(44, y + 27, escape(meta), "m", 0.6 + cols * 0.05))
+    parts.append(cell(28, y + 18, 9, ACCENT) + text(44, y + 27, escape(meta), "m", 0.6 + cols * 0.05))
     delays.append(0.6 + cols * 0.05)
     svg("banner", y + 50, "\n".join(parts), delays, out)
 
@@ -136,7 +136,7 @@ def features(rows, cmd, out):
     for i, (label, desc) in enumerate(rows):
         assert desc_x + len(desc) * 7.9 < W - 20, f"row too long for the card: {desc}"
         d, y = 0.4 + i * 0.35, 74 + i * 34
-        parts.append(cell(30, y - 9, 10, RED, d))
+        parts.append(cell(30, y - 9, 10, ACCENT, d))
         parts.append(text(50, y, escape(label), "b", d + 0.1, ' font-size="14"'))
         parts.append(text(desc_x, y, escape(desc), "m", d + 0.2))
         delays.append(d + 0.2)

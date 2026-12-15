@@ -9,8 +9,8 @@ from PIL import Image
 OUT = Path(__file__).resolve().parent.parent / "assets"
 W = 900
 FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
-RED, DIM, BG, LINE = "#ff2d44", "#1a1216", "#0d0d10", "#26262c"
-LEVELS = ["#1a1216", "#4a0d16", "#8f1424", "#c81d31", "#ff2d44"]
+ACCENT, DIM, BG, LINE = "#39d353", "#161b22", "#0d1117", "#262c36"
+LEVELS = [DIM, "#0e4429", "#006d32", "#26a641", ACCENT]  # GitHub's contribution greens
 IGNORED_LANGS = {"BBCode", "Go Template"}  # docs/config markup, not code
 
 QUERY = """query{viewer{login avatarUrl(size:96) repositories(ownerAffiliations:OWNER,first:100){totalCount nodes{languages(first:20){edges{size node{name}}}}}
@@ -68,7 +68,7 @@ def svg(name, height, body, delays, out=OUT):
     cycle = max(12.0, (max(delays, default=0) + 7) / 0.88)
     doc = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}">
 <style>
-text{{font-family:{FONT};fill:#e8e8ea;font-size:13px}} .m{{fill:#8b8b93}} .a{{fill:{RED}}} .b{{font-weight:700}}
+text{{font-family:{FONT};fill:#e8e8ea;font-size:13px}} .m{{fill:#8b8b93}} .a{{fill:{ACCENT}}} .b{{font-weight:700}}
 .p{{animation:pop {cycle:.1f}s infinite backwards;transform-box:fill-box;transform-origin:center}}
 .f{{animation:fade {cycle:.1f}s infinite backwards}}
 @keyframes pop{{0%{{opacity:0;transform:scale(.2)}}2%,88%{{opacity:1;transform:none}}92%,100%{{opacity:0;transform:scale(.2)}}}}
@@ -94,7 +94,7 @@ def text(x, y, content, cls="", delay=None, extra=""):
 
 
 def section_title(label, cmd):
-    return cell(28, 26, 12, RED) + text(50, 37, label, "b", extra=' font-size="16"') + text(50 + 10 * len(label) + 14, 37, escape(cmd), "m")
+    return cell(28, 26, 12, ACCENT) + text(50, 37, label, "b", extra=' font-size="16"') + text(50 + 10 * len(label) + 14, 37, escape(cmd), "m")
 
 
 def hero(avatar_url):
@@ -113,13 +113,13 @@ def hero(avatar_url):
         for r, row in enumerate(FONT5x7[ch]):
             for c, on in enumerate(row):
                 d = 0.8 + (col + c) * 0.06 if on == "#" else None
-                parts.append(cell(306 + (col + c) * 12, 34 + r * 12, 10, RED if d else DIM, d))
+                parts.append(cell(306 + (col + c) * 12, 34 + r * 12, 10, ACCENT if d else DIM, d))
                 if d:
                     delays.append(d)
         col += 6
     parts += [
         text(306, 170, "Software developer · Rust · Java · C# · Web", "b", 3.8, ' font-size="17"'),
-        cell(306, 191, 9, RED) + text(322, 200, "Italy · CS student @ University of Rome Tor Vergata", "m", 4.2),
+        cell(306, 191, 9, ACCENT) + text(322, 200, "Italy · CS student @ University of Rome Tor Vergata", "m", 4.2),
         text(306, 236, "I build desktop tools, real-time dashboards", "", 4.6),
         text(306, 256, "and Minecraft server plugins.", "", 4.8),
     ]
@@ -128,12 +128,12 @@ def hero(avatar_url):
 
 def about():
     parts, delays, y0 = [section_title("about", "git log --graph")], [], 78
-    parts.append(f'<rect x="38" y="{y0}" width="2" height="{36 * (len(COMMITS) - 1)}" fill="#5a0f1a"/>')
+    parts.append(f'<rect x="38" y="{y0}" width="2" height="{36 * (len(COMMITS) - 1)}" fill="{LEVELS[1]}"/>')
     for i, (ref, msg) in enumerate(COMMITS):
         d, y = 0.4 + i * 0.45, y0 + i * 36
         sha = hashlib.sha1(msg.encode()).hexdigest()[:7]
         ref_span = f'<tspan class="a b">{escape(ref)} </tspan>' if ref else ""
-        parts.append(cell(33, y - 6, 12, RED, d, rx=3))
+        parts.append(cell(33, y - 6, 12, ACCENT, d, rx=3))
         parts.append(text(62, y + 4, f'<tspan class="m">{sha} </tspan>{ref_span}{escape(msg)}', "", d + 0.1))
         delays.append(d + 0.1)
     svg("about", y0 + 36 * len(COMMITS) + 6, "\n".join(parts), delays)
@@ -149,7 +149,7 @@ def stack():
     parts, delays = [section_title("stack", "ls ~/skills")], []
     for i, (slug, name, desc) in enumerate(SKILLS):
         d, y = 0.4 + i * 0.4, 66 + i * 42
-        parts.append(f'<g class="p" style="animation-delay:{d:.2f}s"><g transform="translate(30 {y}) scale(.9167)"><path fill="{RED}" d="{icon_path(slug)}"/></g></g>')
+        parts.append(f'<g class="p" style="animation-delay:{d:.2f}s"><g transform="translate(30 {y}) scale(.9167)"><path fill="{ACCENT}" d="{icon_path(slug)}"/></g></g>')
         parts.append(text(68, y + 16, escape(name), "b", d + 0.1, ' font-size="14"'))
         parts.append(text(170, y + 16, escape(desc), "m", d + 0.2))
         delays.append(d + 0.2)
@@ -177,7 +177,7 @@ def stats(data, weeks):
         parts.append(text(150, y + 11, str(value), "b a", extra=' font-size="15"'))
         for k in range(max(1, round(value * 26 / top_value)) if value else 0):  # bar length proportional, 26 squares max
             d = 0.3 + i * 0.3 + k * 0.05
-            parts.append(cell(190 + k * 13, y, 10, RED if k % 5 else "#c81d31", d))
+            parts.append(cell(190 + k * 13, y, 10, ACCENT if k % 5 else LEVELS[3], d))
             delays.append(d)
     # waffle chart: 100 squares split by bytes of code per language (largest remainder)
     total = sum(langs.values())
@@ -186,7 +186,7 @@ def stats(data, weeks):
     counts = {n: int(p) for n, p in shares}
     for n, p in sorted(shares, key=lambda np_: -(np_[1] - int(np_[1])))[: 100 - sum(counts.values())]:
         counts[n] += 1
-    palette = ["#ff2d44", "#c81d31", "#8f1424", "#ff8a95", "#e8e8ea", "#5c0e18", "#3a0a12"]
+    palette = [ACCENT, LEVELS[3], LEVELS[2], "#9be9a8", "#e8e8ea", LEVELS[1], "#033a16"]
     colors = {n: palette[i % len(palette)] for i, (n, _) in enumerate(top)}
     squares = [colors[n] for n, _ in top for _ in range(counts[n])]
     for k, color in enumerate(squares):
@@ -231,12 +231,12 @@ def projects():
     parts, delays = [section_title("projects", "gh repo list --pinned")], []
     for i, (name, vis, lang, l1, l2) in enumerate(PROJECTS):
         x, y, d = 28 + (i % 2) * 428, 62 + (i // 2) * 120, 0.4 + i * 0.4
-        parts.append(f'<g class="f" style="animation-delay:{d:.2f}s"><rect x="{x}" y="{y}" width="416" height="106" rx="10" fill="#121216" stroke="{LINE}"/>'
-                     + cell(x + 18, y + 18, 11, RED) + text(x + 38, y + 28, escape(name), "b", extra=' font-size="15"')
+        parts.append(f'<g class="f" style="animation-delay:{d:.2f}s"><rect x="{x}" y="{y}" width="416" height="106" rx="10" fill="#131820" stroke="{LINE}"/>'
+                     + cell(x + 18, y + 18, 11, ACCENT) + text(x + 38, y + 28, escape(name), "b", extra=' font-size="15"')
                      + f'<rect x="{x + 416 - 18 - len(vis) * 8 - 16}" y="{y + 14}" width="{len(vis) * 8 + 16}" height="20" rx="10" fill="none" stroke="#3a3a42"/>'
                      + text(x + 416 - 18 - len(vis) * 8 - 8, y + 28, vis, "m", extra=' font-size="11"')
                      + text(x + 18, y + 56, escape(l1), "m") + text(x + 18, y + 74, escape(l2), "m")
-                     + cell(x + 18, y + 86, 9, RED) + text(x + 33, y + 95, lang, "", extra=' font-size="12"') + "</g>")
+                     + cell(x + 18, y + 86, 9, ACCENT) + text(x + 33, y + 95, lang, "", extra=' font-size="12"') + "</g>")
         delays.append(d)
     svg("projects", 62 + 120 * 2 + 4, "\n".join(parts), delays)
 

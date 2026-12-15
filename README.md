@@ -1,8 +1,6 @@
 <div align="center">
 
-# Cristian
-
-**Software developer · Rust · Java · C# · Web**
+<img src="assets/header.svg" width="100%" alt="Cristian, software developer: Rust, Java, C#, Web">
 
 I build desktop tools, real-time dashboards and Minecraft server plugins.<br>
 I like software that does one thing, does it well and starts with a double click.
@@ -73,5 +71,7 @@ Disk usage analyzer for Windows.
 <div align="center">
 
 📫 All my public work is here on [GitHub](https://github.com/Cristiaaaaan?tab=repositories).
+
+<img src="assets/footer.svg" width="100%" alt="Thanks for visiting!">
 
 </div>

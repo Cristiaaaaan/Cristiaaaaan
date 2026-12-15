@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="90" viewBox="0 0 1000 90" role="img" aria-label="Thanks for visiting">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="0.55" stop-color="#312e81"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 30 Q125.0 16 250 30 Q375.0 44 500 30 Q625.0 16 750 30 Q875.0 44 1000 30 Q1125.0 16 1250 30 Q1375.0 44 1500 30 Q1625.0 16 1750 30 Q1875.0 44 2000 30 V90 H0 Z" fill="url(#bg)" opacity="0.5"><animateTransform attributeName="transform" type="translate" from="0 0" to="-1000 0" dur="12s" repeatCount="indefinite"/></path>
+  <path d="M0 42 Q125.0 32 250 42 Q375.0 52 500 42 Q625.0 32 750 42 Q875.0 52 1000 42 Q1125.0 32 1250 42 Q1375.0 52 1500 42 Q1625.0 32 1750 42 Q1875.0 52 2000 42 V90 H0 Z" fill="url(#bg)"><animateTransform attributeName="transform" type="translate" from="-1000 0" to="0 0" dur="8s" repeatCount="indefinite"/></path>
+  <text x="500" y="74" text-anchor="middle" style="font: 600 18px 'Segoe UI', Ubuntu, Arial, sans-serif; fill: #fff">Thanks for visiting!
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+  </text>
+</svg>

@@ -2,27 +2,33 @@
 
 # Cristian
 
-**Sviluppatore software · Rust · Java · C# · Web**
+**Software developer · Rust · Java · C# · Web**
 
-Scrivo strumenti desktop, dashboard in tempo reale e plugin per server Minecraft.<br>
-Mi piace il software che fa una cosa sola, la fa bene e parte con un doppio clic.
+I build desktop tools, real-time dashboards and Minecraft server plugins.<br>
+I like software that does one thing, does it well and starts with a double click.
 
-📍 Italia
+📍 Italy
 
 </div>
 
 ---
 
-## 🧰 Competenze
+## 🎓 Education
 
-| Area | Cosa so fare |
+**B.Sc. in Computer Science** — University of Rome Tor Vergata
+
+---
+
+## 🧰 Skills
+
+| Area | What I can do |
 |---|---|
-| **Rust** | App desktop con web view (`wry`, `tao`), server HTTP asincroni (`tokio`, `axum`), client gRPC (`tonic`, `prost`), streaming e grafici live |
-| **Java** | Plugin Paper (Java 21), progetti Gradle multi-modulo, codice NMS per più versioni del server, API pubbliche con versionamento semantico distribuite via JitPack |
-| **C# / .NET** | App Windows Forms su .NET 8, controlli disegnati a mano con GDI+, scansioni parallele del file system |
-| **Web** | HTML, CSS e JavaScript senza framework: dashboard, grafici, interfacce bilingue, tema chiaro/scuro |
-| **Documentazione** | Wiki con MkDocs pubblicate su GitHub Pages, export in PDF |
-| **Strumenti** | Git, GitHub, Cargo, Gradle, `dotnet`, Python per script di supporto |
+| **Rust** | Desktop apps with a web view (`wry`, `tao`), async HTTP servers (`tokio`, `axum`), gRPC clients (`tonic`, `prost`), live streaming and charts |
+| **Java** | Paper plugins (Java 21), multi-module Gradle builds, NMS code across server versions, resource pack generation, public APIs with semantic versioning published on JitPack, unit tests |
+| **C# / .NET** | .NET 8 Windows Forms apps, owner-drawn controls with GDI+, parallel file system scanning |
+| **Web** | Plain HTML, CSS and JavaScript: dashboards, charts, bilingual UIs, light/dark themes |
+| **Documentation** | MkDocs wikis published on GitHub Pages, PDF export |
+| **Tools** | Git, GitHub, Cargo, Gradle, `dotnet`, Python for helper scripts |
 
 <p>
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
@@ -38,28 +44,34 @@ Mi piace il software che fa una cosa sola, la fa bene e parte con un doppio clic
 
 ---
 
-## 🚀 Progetti
+## 🚀 Projects
 
 ### 🛰️ [StarBoard](https://github.com/Cristiaaaaan/StarBoard) — Rust
-Dashboard in tempo reale per antenna e router Starlink. Un solo eseguibile: si apre in una finestra propria oppure gira come server web per telefoni e altri PC.
-- Dati letti via gRPC da antenna e router, aggiornati ogni secondo
-- Latenza, traffico, mappa delle ostruzioni, allineamento, log degli eventi, speed test
-- Storico di 7 giorni, interfaccia in italiano e inglese, tema chiaro e scuro
+Real-time dashboard for a Starlink dish and router. A single executable: it opens in its own window or runs as a web server for phones and other PCs.
+- Reads live data from the dish and router over gRPC, refreshed every second
+- Latency, traffic, obstruction map, alignment, event log, speed tests
+- 7-day history, Italian and English UI, light and dark theme
+
+### 🧱 Nexum — Java *(private, in development)*
+Paper plugin for custom items, blocks and furniture that work on vanilla clients, no mods required.
+- Generates block and item models and builds the resource pack automatically
+- Multi-module Gradle project: public API, core, and NMS modules for each supported server version
+- In-game catalog menu, give/reload/rebuild commands, safe uninstall that turns custom blocks back into vanilla ones
 
 ### 🚪 [Door+](https://cristiaaaaan.github.io/DoorPlus-Wiki/) — Java
-Plugin Paper per porte grandi e animate.
-- [DoorPlus-API](https://github.com/Cristiaaaaan/DoorPlus-API): API pubblica per altri plugin, Java 21, versionamento semantico, pubblicata su JitPack
-- [DoorPlus-Wiki](https://github.com/Cristiaaaaan/DoorPlus-Wiki): documentazione completa con MkDocs su GitHub Pages
+Paper plugin for big animated doors.
+- [DoorPlus-API](https://github.com/Cristiaaaaan/DoorPlus-API): public API for other plugins, Java 21, semantic versioning, published on JitPack
+- [DoorPlus-Wiki](https://github.com/Cristiaaaaan/DoorPlus-Wiki): full documentation built with MkDocs on GitHub Pages
 
 ### 💽 [DiskBoard](https://github.com/Cristiaaaaan/DiskBoard) — C#
-Analizzatore dello spazio su disco per Windows.
-- Scansione parallela del disco, albero delle cartelle con ricerca
-- Barre di utilizzo colorate, apertura diretta in Esplora risorse
+Disk usage analyzer for Windows.
+- Parallel disk scanning, searchable folder tree
+- Color-coded usage bars, open any folder in Explorer with a double click
 
 ---
 
 <div align="center">
 
-📫 Trovi tutto il mio lavoro pubblico qui su [GitHub](https://github.com/Cristiaaaaan?tab=repositories).
+📫 All my public work is here on [GitHub](https://github.com/Cristiaaaaan?tab=repositories).
 
 </div>

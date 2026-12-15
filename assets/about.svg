@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="264" viewBox="0 0 900 264">
+<style>
+text{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;fill:#e8e8ea;font-size:13px} .m{fill:#8b8b93} .a{fill:#ff2d44} .b{font-weight:700}
+.p{animation:pop 12.0s infinite backwards;transform-box:fill-box;transform-origin:center}
+.f{animation:fade 12.0s infinite backwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}2%,88%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(.2)}}
+@keyframes fade{0%{opacity:0}3%,88%{opacity:1}92%,100%{opacity:0}}
+</style>
+<rect x=".5" y=".5" width="899" height="263" rx="14" fill="#0d0d10" stroke="#26262c"/>
+<rect x="28" y="26" width="12" height="12" rx="2" fill="#ff2d44"/><text x="50" y="37" class="b" font-size="16">about</text><text x="114" y="37" class="m">git log --graph</text>
+<rect x="38" y="78" width="2" height="144" fill="#5a0f1a"/>
+<rect x="33" y="72" width="12" height="12" rx="3" fill="#ff2d44" class="p" style="animation-delay:0.40s"/>
+<text x="62" y="82" class="f" style="animation-delay:0.50s"><tspan class="m">8060d14 </tspan><tspan class="a b">(HEAD -&gt; main) </tspan>building Nexum: custom items, blocks and furniture for vanilla clients</text>
+<rect x="33" y="108" width="12" height="12" rx="3" fill="#ff2d44" class="p" style="animation-delay:0.85s"/>
+<text x="62" y="118" class="f" style="animation-delay:0.95s"><tspan class="m">b2978b2 </tspan>shipped StarBoard 2.0: real-time Starlink dashboard in Rust + gRPC</text>
+<rect x="33" y="144" width="12" height="12" rx="3" fill="#ff2d44" class="p" style="animation-delay:1.30s"/>
+<text x="62" y="154" class="f" style="animation-delay:1.40s"><tspan class="m">2ed5e6d </tspan>published the Door+ public API on JitPack, docs on GitHub Pages</text>
+<rect x="33" y="180" width="12" height="12" rx="3" fill="#ff2d44" class="p" style="animation-delay:1.75s"/>
+<text x="62" y="190" class="f" style="animation-delay:1.85s"><tspan class="m">bdec165 </tspan>wrote DiskBoard: parallel disk usage analyzer in C# / .NET 8</text>
+<rect x="33" y="216" width="12" height="12" rx="3" fill="#ff2d44" class="p" style="animation-delay:2.20s"/>
+<text x="62" y="226" class="f" style="animation-delay:2.30s"><tspan class="m">807e1ce </tspan>init: Computer Science @ University of Rome Tor Vergata</text>
+</svg>
